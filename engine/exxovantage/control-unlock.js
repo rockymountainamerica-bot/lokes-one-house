@@ -1,7 +1,7 @@
 /* Control Room unlock: keeps working even if an old webpack chunk is cached. */
 (function () {
   var KEY = "exxo_ctl_demo";
-  var HASH = "ed0d78dc83c0ae37933c0ffe7904e91d03a247145e0b3a100392504630244828"; // site gate passcode
+  var HASH = "a943c51c73eb452971b88973ed7da6ddb8b14e9964e56fd09ffb77ce007d2c59"; // ExxoPrivate
   var HASHES = [HASH];
 
   function hex(buf) {

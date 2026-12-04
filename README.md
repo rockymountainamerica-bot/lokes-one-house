@@ -1,10 +1,11 @@
 # lokes.one brand house
 
-Static LOKES ONE brand house. **Better than Shopify vibe — without Shopify.** Neo-tradition under a compute shell. **$0 hosting** (GitHub Pages). The arcade is the front door.
+Static LOKES ONE brand house. **Better than Shopify vibe — without Shopify.** Neo-tradition under a compute shell. **$0 hosting** (GitHub Pages). A professional thin front door is the door now; the arcade is stored, hidden, intact.
 
 ## What's here
 
-- `index.html` — production **Cartridge HUD** house: defense-grade black/white surface, crop-mark frames, notched arcade tokens, an 8px grid, `steps()` motion only
+- `index.html` — the **professional front door** (`assets/door.css` + `assets/door.js`, no build step): C3i Engine hero, advise-only proof strip, Audit/Prove/Door method, the house doors (shop stays PARKED), and a thin desk. **Request install → where it sits → send** is three clicks to a sale inquiry. **More information** answers in two clicks from a scripted desk (no model call, no invented price). Clicks POST to `https://c3i.vanism.ai/api/door` with `source: "lokes.one"`; the operator reads sessions, leads, and click-throughs at `https://c3i.vanism.ai/control/`. If the door is unreachable the page falls back to a mailto link. Local preview against a local API: the page sets `window.LOKES_DOOR_API` when the host is localhost
+- `arcade/index.html` — the stored **Cartridge HUD** arcade house (noindex, unlinked — direct URL only): defense-grade black/white surface, crop-mark frames, notched arcade tokens, an 8px grid, `steps()` motion only
   - **The stage** (`assets/invaders.js`): a Space Invaders cabinet that plays itself on load (attract mode, tagged `demo`). One tap / `P` / `Enter` / ▶ START begins a real run (`live`)
     - **Sectors are the three holdings**: 01 lokes.one → 02 me.lokes.one → 03 vanism.ai, on loop. Every third sector **the cart** shows up as the boss and gets sent back — *shop stays parked*. A mystery ship drifts by from sector 02. Clear sector 09 → **EMPIRE SECURED** win screen, then overtime
     - Feedback: hard pink flash, stepped screen-shake, 0/1 pixel shrapnel, DOM score pops with a combo multiplier (×2…×5), Odin reactions (faces the way he moves, recoils, ouches, cheers, spins on the win)

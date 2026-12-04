@@ -7,7 +7,11 @@
   var hint = document.getElementById("odin-hint");
   if (!odin) return;
 
-  var HEART_HREF = "assets/sprite.svg#i-heart";
+  // Resolve against this script's own URL so the page can live in any folder.
+  var HEART_HREF = new URL(
+    "sprite.svg#i-heart",
+    (document.currentScript && document.currentScript.src) || location.href,
+  ).href;
   var hops = 0;
 
   function emit(type, extra) {

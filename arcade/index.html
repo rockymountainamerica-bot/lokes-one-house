@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LOKES ONE — brand house</title>
+<meta name="description" content="LOKES ONE brand house. Odin holds the door. Shop parked. Desk: C3i."/>
+<meta name="theme-color" content="#030403"/>
+<link rel="canonical" href="https://lokes.one/arcade/"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="../assets/favicon.ico" sizes="48x48"/>
+<link rel="icon" type="image/svg+xml" href="../assets/pixel-rabbit.svg"/>
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="LOKES ONE"/>
+<meta property="og:url" content="https://lokes.one/arcade/"/>
+<meta property="og:title" content="LOKES ONE — brand house"/>
+<meta property="og:description" content="Odin holds the door. Shop parked. Desk: C3i."/>
+<meta property="og:image" content="https://lokes.one/assets/og-card.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="LOKES ONE brand house. Odin, the huge pixel rabbit, under a marching invader formation. 1UP · HI-SCORE · insert coin."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="LOKES ONE — brand house"/>
+<meta name="twitter:description" content="Odin holds the door. Shop parked. Desk: C3i."/>
+<meta name="twitter:image" content="https://lokes.one/assets/og-card.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/house.css"/>
+<link rel="stylesheet" href="../assets/neon.css"/>
+<link rel="stylesheet" href="../assets/tv.css"/>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <div class="shell" role="main">
+
+    <!-- HUD -->
+    <header class="hud frame">
+      <div class="cart">
+        <span class="bit" aria-hidden="true"></span>
+        <span>LOKES ONE</span>
+        <span class="sub">· brand house</span>
+      </div>
+      <div class="readouts" aria-label="holdings status">
+        <span class="ro on"><span class="pip"></span><span class="k">desk</span> C3i online</span>
+        <span class="ro on"><span class="pip"></span><span class="k">product</span> vanism.ai</span>
+        <span class="ro on"><span class="pip"></span><span class="k">man</span> me.lokes.one</span>
+        <span class="ro warn"><span class="pip"></span><span class="k">shop</span> parked</span>
+        <span class="ro off"><span class="pip"></span><span class="k">lab</span> closed</span>
+      </div>
+    </header>
+    <!-- scoreline -->
+    <div class="score" id="scoreline" aria-label="arcade readout">
+      <span><span class="k">1up</span> <span class="v" id="score">0000</span></span>
+      <span><span class="k">hi-score</span> <span class="v" id="hiscore">0000</span> <span class="ini" id="hiscore-ini"></span></span>
+      <span><span class="k">lives</span> <span class="lives" id="lives" aria-label="three lives">
+        <svg viewBox="0 0 7 6"><use href="../assets/sprite.svg#i-heart"/></svg>
+        <svg viewBox="0 0 7 6"><use href="../assets/sprite.svg#i-heart"/></svg>
+        <svg viewBox="0 0 7 6"><use href="../assets/sprite.svg#i-heart"/></svg>
+      </span></span>
+      <span><span class="k">sector</span> <span class="v" id="sector">01</span> <span class="ini" id="sector-name">lokes.one</span></span>
+      <span class="combo" id="combo" aria-live="off"><span class="k">combo</span> <span class="v">×1</span></span>
+      <span class="coord">37.17°N 113.29°W · hurricane ut</span>
+      <button type="button" class="coin right" id="insert-coin" title="Drop a coin — opens the C3i desk">
+        <span class="k">credit 01</span> · insert coin <span class="coin-blink" aria-hidden="true">▮</span>
+      </button>
+    </div>
+    <div class="laser" aria-hidden="true"></div>
+    <!-- marquee -->
+    <section class="marquee" aria-label="LOKES ONE">
+      <div class="mark">
+        <svg class="wordmark" viewBox="0 0 29 7" role="img" aria-label="LOKES"><use href="../assets/sprite.svg#i-lokes"/></svg>
+        <div class="wordmark-sub">one · brand house</div>
+      </div>
+      <div class="marquee-copy">
+        <p class="koan">Odin holds the door. Shop parked. Desk: <span class="am">C3i</span>.</p>
+        <p class="meta">founder · rider · hurricane ut</p>
+      </div>
+      <button type="button" class="play arcade-btn" id="play" title="Play: Odin vs the invaders">▶ start<span class="blink">_</span></button>
+    </section>
+    <!-- stage -->
+    <section class="hero" id="hero" aria-label="arcade stage · odin vs the invaders">
+      <canvas id="invaders" aria-hidden="true"></canvas>
+      <div class="stage-tag" id="stage-tag" aria-hidden="true"><span class="label">stage</span><span class="mode" id="stage-mode">demo</span></div>
+      <div class="game-msg" id="game-msg" aria-live="polite"></div>
+      <div class="pops" id="pops" aria-hidden="true"></div>
+
+      <!-- over / win screen -->
+      <div class="screen frame" id="screen" hidden>
+        <div class="screen-title" id="screen-title">game over</div>
+        <div class="screen-sub" id="screen-sub"></div>
+        <dl class="stats" id="screen-stats"></dl>
+        <form class="initials" id="initials" hidden autocomplete="off">
+          <span class="label">new high · your initials</span>
+          <div class="slots" id="slots"></div>
+          <button type="submit" class="arcade-btn ok" id="initials-ok">ok</button>
+        </form>
+        <ol class="table" id="hi-table"></ol>
+        <div class="screen-actions">
+          <button type="button" class="arcade-btn go" id="screen-replay">▶ play again</button>
+          <button type="button" class="arcade-btn" id="screen-exit">esc · back to the house</button>
+        </div>
+      </div>
+
+      <div class="odin" id="odin" tabindex="0" role="button" aria-label="Odin — the LOKES pixel rabbit. Tap to hop.">
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+        <div class="stage">
+          <div class="flip">
+            <div class="body">
+              <img id="odin-img" src="../assets/pixel-rabbit-portrait.png" onerror="this.onerror=null;this.src='assets/pixel-rabbit.svg'" width="560" height="560" alt="Odin — LOKES pixel rabbit, in memory" decoding="async" fetchpriority="high"/>
+            </div>
+          </div>
+        </div>
+        <div class="ground" aria-hidden="true"><span class="shadow"></span></div>
+        <div class="cap"><span class="label">C3i · Odin</span><span class="hint" id="odin-hint">tap to hop</span></div>
+      </div>
+    </section>
+
+    <!-- C3i dialog box -->
+    <section class="dialog frame" id="c3i" aria-label="C3i desk greeter">
+      <div class="head">
+        <span class="arrow" aria-hidden="true">▸</span>
+        <span class="label">door /c3i — desk greeter</span>
+        <button type="button" id="c3i-focus" class="arcade-btn" title="Focus the prompt">open door</button>
+      </div>
+      <div class="term-out" id="term-out" aria-live="polite"></div>
+      <form class="term-in" id="term-form" autocomplete="off">
+        <label class="ps1" for="term-input">c3i&gt;</label>
+        <input id="term-input" type="text" spellcheck="false" aria-label="C3i command input"
+               placeholder="type help · whoami · doors · vanism · book · play …"/>
+      </form>
+    </section>
+
+
+    <!-- CRT TV · @lokes_one -->
+    <section class="section tv-bay" id="tv" aria-label="crt television · youtube @lokes_one">
+      <div class="section-head"><span class="label">./tv/ · phosphor CRT</span><span class="rule" aria-hidden="true"></span><span class="label">@lokes_one</span></div>
+      <div class="crt" id="crt">
+        <div class="crt-top">
+          <span class="crt-brand">LOKES <span class="dim">VISION</span> · MODEL-81</span>
+          <button type="button" class="crt-power on" id="crt-power" aria-pressed="true" title="Power">
+            <span class="lamp" aria-hidden="true"></span>PWR
+          </button>
+        </div>
+        <div class="crt-glass" id="crt-glass">
+          <iframe id="crt-frame" title="YouTube · @lokes_one uploads"
+            src="https://www.youtube-nocookie.com/embed/Cg5AlW2mzW4?list=UU-Cme4E7OgPOA4xiXScaJ9g&amp;rel=0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="crt-scan" aria-hidden="true"></div>
+        </div>
+        <div class="crt-rail">
+          <button type="button" class="ch on" data-ch="uploads" aria-pressed="true">CH 3 · uploads</button>
+          <a class="ext" href="https://www.youtube.com/@lokes_one" target="_blank" rel="noopener">open channel ↗</a>
+        </div>
+        <p class="crt-foot">Real places only. Embed — no fake footage. Desk: <span class="am">C3i</span>.</p>
+      </div>
+    </section>
+
+    <!-- Doors: level select -->
+    <section class="section" aria-label="doors">
+      <div class="section-head"><span class="label">level select · ./doors/</span><span class="rule" aria-hidden="true"></span><span class="label">7 doors</span></div>
+      <div class="doors">
+        <a class="door token" href="https://vanism.ai" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-van"/></svg>
+          <span class="name">vanism.ai</span>
+          <span class="desc">product · travel OS</span>
+          <span class="perm">drwxr-xr-x</span><span class="lvl">01</span>
+        </a>
+        <a class="door token" href="https://me.lokes.one" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-man"/></svg>
+          <span class="name">me.lokes.one</span>
+          <span class="desc">the man · first person</span>
+          <span class="perm">drwxr-xr-x</span><span class="lvl">02</span>
+        </a>
+        <a class="door token" href="https://bloodmutant.com/" id="open-book" target="_blank" rel="noopener" title="Blood Mutant — buy on Amazon via bloodmutant.com">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-book"/></svg>
+          <span class="name">book/blood-mutant</span>
+          <span class="desc">the book · bloodmutant.com · open</span>
+          <span class="perm">drwxr-xr-x</span><span class="lvl">03</span>
+        </a>
+        <a class="door token" href="https://www.youtube.com/@lokes_one" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-film"/></svg>
+          <span class="name">youtube/@lokes_one</span>
+          <span class="desc">film · real places</span>
+          <span class="perm">-rw-r--r--</span><span class="lvl">04</span>
+        </a>
+        <a class="door token" href="https://apps.apple.com/us/app/vanism/id6786479632" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-app"/></svg>
+          <span class="name">appstore/vanism</span>
+          <span class="desc">id 6786479632</span>
+          <span class="perm">-rwxr-xr-x</span><span class="lvl">05</span>
+        </a>
+        <a class="door token" href="#c3i" id="open-c3i">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-c3i"/></svg>
+          <span class="name">door/c3i</span>
+          <span class="desc">interactive desk · type here</span>
+          <span class="perm">crw-rw-rw-</span><span class="lvl">06</span>
+        </a>
+        <a class="door token" href="/engine/" id="open-engine">
+          <svg class="icon" viewBox="0 0 16 16"><use href="../assets/sprite.svg#i-c3i"/></svg>
+          <span class="name">door/engine</span>
+          <span class="desc">C3i Engine · paid discovery / install pilot</span>
+          <span class="perm">drwxr-xr-x</span><span class="lvl">07</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- README scroll -->
+    <section class="section" aria-label="readme">
+      <div class="scroll frame">
+        <div class="cmd">$ cat ./README.txt</div>
+        <div>
+          Splitboard · van · desk. The mark — not a cart.<br/>
+          Doors: <a href="https://vanism.ai" target="_blank" rel="noopener">vanism.ai</a> · <a href="https://me.lokes.one" target="_blank" rel="noopener">me.lokes.one</a> · <span class="hl">lokes.one</span>.<br/>
+          Book: <a href="https://bloodmutant.com/" target="_blank" rel="noopener">bloodmutant.com</a> · open. Shop parked. Lab closed.<br/>
+          <span class="gr">C3i</span> at the desk — warm, short, true.
+        </div>
+      </div>
+    </section>
+
+    <footer class="credits">
+      <span>© LOKES ONE LIMITED CO LLC</span>
+      <a href="mailto:nicholasacord@outlook.com">mail</a>
+      <a href="../samples/gallery.html">samples</a>
+      <span class="right">host: GitHub Pages · $0 · no shopify · insert coin</span>
+    </footer>
+  </div>
+  <!-- pad -->
+  <div class="pad" id="pad" aria-label="touch controls">
+    <button type="button" class="token" id="pad-left" aria-label="move left">◄</button>
+    <button type="button" class="token" id="pad-right" aria-label="move right">►</button>
+    <button type="button" class="token fire" id="pad-fire" aria-label="fire">●</button>
+    <button type="button" class="token quit" id="pad-quit" aria-label="exit game">esc</button>
+  </div>
+
+<script src="../assets/stars.js"></script>
+<script src="../assets/invaders.js"></script>
+<script src="../assets/odin.js"></script>
+<script src="../assets/c3i.js"></script>
+<script src="../assets/tv.js"></script>
+</body>
+</html>

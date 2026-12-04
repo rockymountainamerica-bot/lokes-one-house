@@ -28,7 +28,7 @@
   <nav class="top-nav" aria-label="Primary">
     <a href="/engine/" data-track="lokes_nav_engine">The engine</a>
     <a href="https://vanism.ai" data-track="lokes_nav_vanism">Vanism</a>
-    <a class="nav-cta" href="#engage" data-track="lokes_nav_install">Request install</a>
+    <a class="nav-cta" href="#engage" data-track="lokes_nav_install" data-door="install">Request install</a>
   </nav>
 </header>
 
@@ -42,10 +42,10 @@
       You keep the wheel on money and outbound.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#engage" data-track="lokes_hero_install">Request install</a>
+      <a class="btn btn-primary" href="#engage" data-track="lokes_hero_install" data-door="install">Request install</a>
       <a class="btn btn-ghost" href="/engine/" data-track="lokes_hero_engine">See the engine</a>
     </div>
-    <p class="hero-note">Two clicks from this page to a conversation.</p>
+    <p class="hero-note">Three clicks to an install. Two clicks to an answer.</p>
   </section>
 
   <section class="proof" aria-label="Operating rules">
@@ -97,28 +97,21 @@
   </section>
 
   <section id="engage" class="engage" aria-labelledby="engage-title">
-    <h2 id="engage-title">Talk to the house</h2>
-    <p class="engage-sub">Tell us what your door should hold. We respond within one business day.</p>
-    <form id="lead-form" novalidate>
-      <div class="field-row">
-        <label>Name<input name="name" type="text" autocomplete="name" required maxlength="120"/></label>
-        <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"/></label>
-      </div>
-      <div class="field-row">
+    <h2 id="engage-title">Talk to the desk</h2>
+    <p class="engage-sub">The desk advises. You decide. Nothing here sends or spends.</p>
+    <div id="desk-door" class="desk-door">
+      <p id="door-reply" class="door-reply"></p>
+      <div id="door-choices" class="door-choices"></div>
+      <form id="door-capture" class="door-capture" hidden novalidate>
+        <div class="field-row">
+          <label>Name<input name="name" type="text" autocomplete="name" required maxlength="120"/></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"/></label>
+        </div>
         <label>Organization<input name="organization" type="text" autocomplete="organization" maxlength="200"/></label>
-        <label>I want
-          <select name="interest" required>
-            <option value="license">An install — sale</option>
-            <option value="pilot">Paid discovery</option>
-            <option value="briefing">A briefing</option>
-            <option value="other">Something else</option>
-          </select>
-        </label>
-      </div>
-      <label>What should the desk hold for you?<textarea name="message" rows="4" maxlength="2000"></textarea></label>
-      <button class="btn btn-primary" type="submit">Send — we take it from here</button>
-      <p id="lead-status" class="lead-status" role="status"></p>
-    </form>
+        <button class="btn btn-primary" type="submit">Send — we take it from here</button>
+      </form>
+      <p id="door-status" class="lead-status" role="status"></p>
+    </div>
   </section>
 </main>
 

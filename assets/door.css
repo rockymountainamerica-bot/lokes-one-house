@@ -187,6 +187,7 @@ a.door-card:hover { border-color: var(--cream); }
 .engage { padding-bottom: 96px; }
 .engage-sub { margin: -8px 0 24px; max-width: 560px; color: var(--muted); }
 
+.desk-door,
 #lead-form {
   border: 1px solid var(--line);
   background: var(--board-raise);
@@ -195,7 +196,23 @@ a.door-card:hover { border-color: var(--cream); }
   gap: 16px;
   max-width: 720px;
 }
+.door-reply { margin: 0; font-size: 17px; max-width: 58ch; }
+.door-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.door-choice {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.door-choice:hover { border-color: var(--gold); color: var(--gold); }
+.door-capture { display: grid; gap: 16px; }
+.door-capture[hidden] { display: none; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.desk-door label,
 #lead-form label {
   display: grid;
   gap: 8px;
@@ -204,6 +221,7 @@ a.door-card:hover { border-color: var(--cream); }
   letter-spacing: 0.04em;
   color: var(--muted);
 }
+.door-capture input,
 #lead-form input, #lead-form select, #lead-form textarea {
   font: inherit;
   color: var(--cream);
@@ -211,10 +229,12 @@ a.door-card:hover { border-color: var(--cream); }
   border: 1px solid var(--line);
   padding: 11px 12px;
 }
+.door-capture input:focus-visible,
 #lead-form input:focus-visible, #lead-form select:focus-visible, #lead-form textarea:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
 }
+.door-capture .btn,
 #lead-form .btn { justify-self: start; }
 
 .lead-status { margin: 0; min-height: 1.2em; font-size: 14px; color: var(--muted); }
